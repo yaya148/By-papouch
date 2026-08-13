@@ -1,0 +1,341 @@
+... <!DOCTYPE html>
+... <html lang="fr">
+... <head>
+...     <meta charset="UTF-8">
+...     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+...     <title>By Papouch AI — v9.7</title>
+...     <link rel="preconnect" href="https://fonts.googleapis.com">
+...     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+...     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+...     <link rel="stylesheet" href="assets/css/main.css">
+... </head>
+... <body>
+...     <div id="app">
+...         <!-- Onboarding Overlay -->
+...         <div class="onboarding-overlay" id="onboardingOverlay">
+...             <div class="onboarding-card">
+...                 <h1>By Papouch AI</h1>
+...                 <p class="sub">Votre Intelligence Artificielle Personnelle — v9.7</p>
+...                 <div class="onboarding-progress">
+...                     <div class="step-dot active" id="dot1"></div>
+...                     <div class="step-dot" id="dot2"></div>
+...                     <div class="step-dot" id="dot3"></div>
+...                 </div>
+...
+...                 <div class="onboarding-step active" id="step1">
+...                     <h2>🔑 Activation API Mistral</h2>
+...                     <p>Commençons par activer votre accès Mistral AI (gratuit).</p>
+...                     <label for="onboardKey">Clé API Mistral</label>
+...                     <input type="password" id="onboardKey" placeholder="Collez votre clé API ici">
+...                     <p class="hint">Obtenez-la sur <a href="https://console.mistral.ai/api-keys" target="_blank">console.mistral.ai</a> → API Keys</p>
+...                     <div class="onboarding-actions">
+...                         <div></div>
+...                         <button class="btn primary" onclick="Onboarding.saveKeyAndNext()">CONTINUER →</button>
+...                     </div>
+...                 </div>
+...
+...                 <div class="onboarding-step" id="step2">
+...                     <h2>🎯 Définissez votre IA</h2>
+...                     <p>Ces infos servent à générer 20 agents adaptés à votre contexte.</p>
+...                     <label for="onboardName">Nom de votre IA</label>
+...                     <input type="text" id="onboardName" value="By Papouch AI">
+...                     <label for="onboardPurpose">But principal de votre IA</label>
+...                     <textarea id="onboardPurpose" placeholder="Ex: Assistant polyvalent NC (droit, admin, tech, multimédia)..."></textarea>
+...                     <div class="onboarding-actions">
+...                         <button class="btn ghost" onclick="Onboarding.prevStep()">← Retour</button>
+...                         <button class="btn primary" onclick="Onboarding.goStep3()">GÉNÉRER MES AGENTS →</button>
+...                     </div>
+...                 </div>
+...
+...                 <div class="onboarding-step" id="step3">
+...                     <h2>⚙️ Génération des Agents IA</h2>
+...                     <p>Mistral analyse votre profil et crée 20 agents ultra-spécialisés…</p>
+...                     <div id="genStatus"><div class="status-line">Connexion à Mistral AI…</div></div>
+...                     <div class="onboarding-actions">
+...                         <button class="btn ghost" onclick="Onboarding.skipGen()">Passer sans agents →</button>
+...                         <button class="btn primary" id="launchBtn" style="display:none" onclick="Onboarding.launchApp()">🚀 LANCER</button>
+...                     </div>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <!-- Header -->
+...         <header id="mainHeader">
+...             <div class="logo">
+...                 <div class="logo-icon">P</div>
+...                 <span class="logo-text" id="headerName">By Papouch AI</span>
+...                 <span class="logo-version">v9.7</span>
+...             </div>
+...             <div class="header-actions">
+...                 <button class="icon-btn" onclick="Modal.openModal('dashboardModal')" title="Tableau de bord">📊</button>
+...                 <button class="icon-btn" onclick="Modal.openModal('searchModal')" title="Recherche globale">🔍</button>
+...                 <button class="icon-btn" onclick="Modal.openModal('agentModal')" title="Gestion des agents">🤖</button>
+...                 <button class="icon-btn" onclick="Modal.openModal('memoryModal')" title="Mémoire globale">🧠</button>
+...                 <button class="icon-btn" onclick="Modal.openModal('archiveModal')" title="Archives">📦</button>
+...                 <button class="icon-btn" onclick="Modal.openModal('expertModal')" title="Mode expert">⚙️</button>
+...                 <button class="icon-btn" onclick="Modal.openModal('backupModal')" title="Sauvegarde & données">💾</button>
+...             </div>
+...         </header>
+...
+...         <!-- Main Content -->
+...         <main id="mainContent">
+...             <aside class="sidebar">
+...                 <div class="sidebar-header">
+...                     <button class="btn primary" style="width:100%;justify-content:center" onclick="Chat.newChat()">+ Nouvelle conversation</button>
+...                 </div>
+...                 <nav class="sidebar-nav" id="chatHistory"></nav>
+...             </aside>
+...
+...             <section class="chat-area">
+...                 <div class="drop-zone" id="dropZone">
+...                     <div class="dz-icon">📥</div>
+...                     <div class="dz-text">Déposez le fichier ici (PDF, DOCX, TXT, MD)</div>
+...                 </div>
+...                 <div class="chat-header">
+...                     <select id="agentSelector" onchange="Agents.selectAgent(this.value)">
+...                         <option value="none">Aucun (Généraliste)</option>
+...                     </select>
+...                     <div style="flex:1"></div>
+...                     <select id="quickModel" onchange="Expert.quickSetModel(this.value)" title="Modèle Mistral pour les prochains messages">
+...                         <option value="mistral-large-latest">Large</option>
+...                         <option value="mistral-medium-latest">Medium</option>
+...                         <option value="mistral-small-latest">Small</option>
+...                         <option value="open-mistral-nemo">Nemo</option>
+...                     </select>
+...                     <label><input type="checkbox" id="orchestrator" checked> Orchestrateur auto</label>
+...                     <select id="catFilter" onchange="Agents.renderAgentList()">
+...                         <option value="all">Toutes catégories</option>
+...                         <option value="juridique">⚖️ Juridique</option>
+...                         <option value="scolaire">🎓 Scolaire</option>
+...                         <option value="admin">🏢 Pro / Admin</option>
+...                         <option value="tech">💻 Tech</option>
+...                         <option value="creatif">🎨 Créatif</option>
+...                     </select>
+...                 </div>
+...
+...                 <div class="chat-messages" id="chatMessages"></div>
+...
+...                 <div class="chat-input-area">
+...                     <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileUpload').click()">
+...                         📥 Glissez un fichier ici ou cliquez pour parcourir (PDF, DOCX, TXT, MD, HTML, CSS, JS, JSON)
+...                     </div>
+...                     <div class="chat-input-wrapper">
+...                         <button class="icon-btn" onclick="document.getElementById('fileUpload').click()" title="Importer PDF / DOCX / TXT / MD / HTML / CSS / JS / JSON">📎</button>
+...                         <input type="file" id="fileUpload" style="display:none" accept=".pdf,.docx,.txt,.md,.html,.css,.js,.json" onchange="Files.handleFileUpload(this)">
+...                         <textarea id="userInput" class="chat-input" rows="1" placeholder="Écrivez votre message ou importez un document…" oninput="UI.autoResize(this)"></textarea>
+...                         <button id="sendBtn" class="send-btn" onclick="Chat.sendMessage()">Envoyer ↑</button>
+...                     </div>
+...                 </div>
+...             </section>
+...         </main>
+...
+...         <!-- Modals -->
+...         <div class="modal" id="agentModal">
+...             <div class="modal-content" style="max-width:820px">
+...                 <div class="modal-header">
+...                     <h2>🤖 Gestion des Agents</h2>
+...                     <button class="close-btn" onclick="Modal.closeModal('agentModal')">&times;</button>
+...                 </div>
+...                 <div class="modal-body">
+...                     <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+...                         <button class="btn primary" onclick="Agents.openAgentEditor(null)">+ Créer un agent</button>
+...                         <button class="btn ghost" onclick="document.getElementById('importAgentFile').click()">⬆ Importer JSON</button>
+...                         <input type="file" id="importAgentFile" style="display:none" accept=".json" onchange="Agents.importAgents(this)">
+...                     </div>
+...                     <div id="agentList" class="agent-list"></div>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <div class="modal" id="agentEditorModal">
+...             <div class="modal-content">
+...                 <div class="modal-header">
+...                     <h2>✏️ Éditeur d'Agent</h2>
+...                     <button class="close-btn" onclick="Modal.closeModal('agentEditorModal')">&times;</button>
+...                 </div>
+...                 <div class="modal-body">
+...                     <input type="hidden" id="editId">
+...                     <label for="editName">Nom de l'agent</label>
+...                     <input type="text" id="editName" placeholder="Ex: Expert Droit Travail NC">
+...                     <label for="editRole">Rôle & description</label>
+...                     <input type="text" id="editRole" placeholder="Spécialité de l'agent">
+...                     <label for="editTags">Tags (séparés par virgules)</label>
+...                     <input type="text" id="editTags" placeholder="juridique, NC, droit travail">
+...                     <label for="editInstructions">Instructions comportementales</label>
+...                     <textarea id="editInstructions" rows="4" placeholder="Règles injectées dans chaque prompt…"></textarea>
+...                     <div class="grid2">
+...                         <div>
+...                             <label for="editCategory">Catégorie</label>
+...                             <select id="editCategory">
+...                                 <option value="juridique">⚖️ Juridique</option>
+...                                 <option value="scolaire">🎓 Scolaire</option>
+...                                 <option value="admin">🏢 Pro / Admin</option>
+...                                 <option value="tech">💻 Tech</option>
+...                                 <option value="creatif">🎨 Créatif</option>
+...                             </select>
+...                         </div>
+...                         <div>
+...                             <label for="editTemp">Température (créativité)</label>
+...                             <div class="range-row">
+...                                 <input type="range" id="editTemp" min="0" max="1" step="0.1" value="0.7" oninput="document.getElementById('editTempVal').textContent=this.value">
+...                                 <span class="range-val" id="editTempVal">0.7</span>
+...                             </div>
+...                         </div>
+...                     </div>
+...                     <label for="editMaxTokens">Limite de tokens (longueur max de réponse)</label>
+...                     <input type="number" id="editMaxTokens" min="128" max="8192" step="128" value="4096">
+...                 </div>
+...                 <div class="modal-footer">
+...                     <button class="btn ghost" onclick="Agents.duplicateAgent()">⎘ Dupliquer</button>
+...                     <button class="btn danger" onclick="Agents.deleteAgent()">🗑 Supprimer</button>
+...                     <button class="btn primary" onclick="Agents.saveAgent()">💾 Enregistrer</button>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <div class="modal" id="memoryModal">
+...             <div class="modal-content">
+...                 <div class="modal-header">
+...                     <h2>🧠 Mémoire Globale</h2>
+...                     <button class="close-btn" onclick="Modal.closeModal('memoryModal')">&times;</button>
+...                 </div>
+...                 <div class="modal-body">
+...                     <p style="color:var(--fg-muted);margin-bottom:14px">Connaissances partagées entre tous les agents, injectées dans chaque conversation.</p>
+...                     <label for="globalMemory" style="display:block;font-size:11px;color:var(--fg-dim);margin-bottom:6px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Mémoire globale</label
+... >
+...                     <textarea id="globalMemory" rows="8" placeholder="Ex : votre métier, vos interlocuteurs récurrents, vos dossiers en cours, vos préférences de travail…"></textarea>
+...                 </div>
+...                 <div class="modal-footer">
+...                     <button class="btn primary" onclick="Memory.saveMemory()">💾 Enregistrer</button>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <div class="modal" id="archiveModal">
+...             <div class="modal-content">
+...                 <div class="modal-header">
+...                     <h2>📦 Archives</h2>
+...                     <button class="close-btn" onclick="Modal.closeModal('archiveModal')">&times;</button>
+...                 </div>
+...                 <div class="modal-body">
+...                     <p style="color:var(--fg-muted);margin-bottom:14px">Conversations supprimées de la barre latérale. Nettoyage auto après 30 jours.</p>
+...                     <div id="archiveList"></div>
+...                 </div>
+...                 <div class="modal-footer">
+...                     <button class="btn danger" onclick="Backup.cleanArchives()">🗑 Nettoyer &gt; 30j</button>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <div class="modal" id="searchModal">
+...             <div class="modal-content">
+...                 <div class="modal-header">
+...                     <h2>🔍 Recherche globale</h2>
+...                     <button class="close-btn" onclick="Modal.closeModal('searchModal')">&times;</button>
+...                 </div>
+...                 <div class="modal-body">
+...                     <input type="text" id="searchInput" placeholder="Rechercher dans vos conversations…" oninput="Search.performGlobalSearch(this.value)">
+...                     <div id="searchResults" style="margin-top:16px"></div>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <div class="modal" id="expertModal">
+...             <div class="modal-content">
+...                 <div class="modal-header">
+...                     <h2>⚙️ Mode Expert</h2>
+...                     <button class="close-btn" onclick="Modal.closeModal('expertModal')">&times;</button>
+...                 </div>
+...                 <div class="modal-body">
+...                     <div class="grid2">
+...                         <div>
+...                             <label for="expertModel">Modèle Mistral</label>
+...                             <select id="expertModel">
+...                                 <option value="mistral-large-latest">Mistral Large (le plus puissant)</option>
+...                                 <option value="mistral-medium-latest">Mistral Medium</option>
+...                                 <option value="mistral-small-latest">Mistral Small (rapide)</option>
+...                                 <option value="open-mistral-nemo">Mistral Nemo</option>
+...                             </select>
+...                         </div>
+...                         <div>
+...                             <label for="expertTemp">Température par défaut</label>
+...                             <div class="range-row">
+...                                 <input type="range" id="expertTemp" min="0" max="1" step="0.1" value="0.7" oninput="document.getElementById('expertTempVal').textContent=this.value">
+...                                 <span class="range-val" id="expertTempVal">0.7</span>
+...                             </div>
+...                         </div>
+...                     </div>
+...                     <label for="expertPrompt">Prompt système global</label>
+...                     <textarea id="expertPrompt" rows="5" placeholder="Ex: Tu es un expert du contexte Nouvelle-Calédonie, tu cites tes sources…"></textarea>
+...                 </div>
+...                 <div class="modal-footer">
+...                     <button class="btn ghost" onclick="Expert.resetExpert()">Réinitialiser</button>
+...                     <button class="btn primary" onclick="Expert.saveExpert()">💾 Enregistrer</button>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <div class="modal" id="backupModal">
+...             <div class="modal-content">
+...                 <div class="modal-header">
+...                     <h2>💾 Sauvegarde & Données</h2>
+...                     <button class="close-btn" onclick="Modal.closeModal('backupModal')">&times;</button>
+...                 </div>
+...                 <div class="modal-body">
+...                     <div id="backupStats" class="stat-grid"></div>
+...                 </div>
+...                 <div class="modal-footer">
+...                     <button class="btn ghost" onclick="document.getElementById('importFile').click()">⬆ Importer</button>
+...                     <input type="file" id="importFile" style="display:none" accept=".json" onchange="Backup.importData(this)">
+...                     <button class="btn primary" onclick="Backup.exportAllData()">⬇ Exporter tout</button>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <div class="modal" id="dashboardModal">
+...             <div class="modal-content">
+...                 <div class="modal-header">
+...                     <h2>📊 Tableau de bord</h2>
+...                     <button class="close-btn" onclick="Modal.closeModal('dashboardModal')">&times;</button>
+...                 </div>
+...                 <div class="modal-body">
+...                     <div id="dashboardStats" class="stat-grid"></div>
+...                     <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border)">
+...                         <div style="font-size:12px;color:var(--fg-dim);margin-bottom:8px">PROVIDER ACTIF</div>
+...                         <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(16,185,129,.15);border:1px solid var(--ok);border-radius:12px;font-size:12px;color:var(-
+... -ok)">
+...                             <span style="width:6px;height:6px;background:var(--ok);border-radius:50%"></span>Mistral AI
+...                         </span>
+...                     </div>
+...                 </div>
+...                 <div class="modal-footer">
+...                     <button class="btn danger" onclick="Dashboard.resetStats()">↺ Réinitialiser les statistiques</button>
+...                 </div>
+...             </div>
+...         </div>
+...
+...         <div id="toastWrap"></div>
+...     </div>
+...
+...     <!-- Chargement des modules -->
+...     <script type="module">
+...         // Chargement dynamique des bibliothèques externes
+...         import { loadPdfJs, loadMammoth } from './assets/js/modules/files.js';
+...         loadPdfJs();
+...         loadMammoth();
+...
+...         // Initialisation de l'application (main.js gère son propre démarrage en interne)
+...         import './assets/js/main.js';
+...
+...         // Enregistrement du Service Worker (chemin relatif : l'app peut être servie
+...         // depuis un sous-dossier, ex. localhost:8080/by-papouch/)
+...         if ('serviceWorker' in navigator) {
+...             window.addEventListener('load', () => {
+...                 navigator.serviceWorker.register('./sw.js').catch(err => {
+...                     console.warn('[SW] Enregistrement échoué (non bloquant) :', err.message);
+...                 });
+...             });
+...         }
+...     </script>
+... </body>
+... </html>

@@ -1,0 +1,281 @@
+### Version Corrigée, Optimisée et Moderne
+
+```css
+/* Variables CSS */
+:root {
+    --bg-root-dark: #09090b;
+    --bg-base-dark: #0a0a0f;
+    --bg-elev-dark: #111118;
+    --bg-card-dark: #16161f;
+    --bg-hover-dark: #1c1c28;
+    --bg-active-dark: #242432;
+
+    --bg-root-light: #ffffff;
+    --bg-base-light: #f9f9f9;
+    --bg-elev-light: #f0f0f0;
+    --bg-card-light: #e5e5e5;
+    --bg-hover-light: #d4d4d4;
+    --bg-active-light: #c2c2c2;
+
+    --border-dark: rgba(255, 255, 255, 0.06);
+    --border-strong-dark: rgba(255, 255, 255, 0.12);
+
+    --fg-dark: #fafafa;
+    --fg-muted-dark: #a1a1aa;
+    --fg-dim-dark: #777;
+    --fg-light: #333;
+    --fg-muted-light: #666;
+
+    --accent-grad: linear-gradient(120deg, var(--accent), var(--accent-2));
+    --accent: 139, 92, 246;
+    --accent-2: 80, 56, 230;
+}
+
+/* Animation */
+@keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(14deg); }
+    75% { transform: rotate(-8deg); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes slideOut {
+    to { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+.dotload span {
+    animation: blink 1.2s infinite;
+}
+
+.dotload span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dotload span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-active);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Boutons */
+.btn {
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.18s;
+    font-family: inherit;
+}
+
+.btn.primary {
+    background: var(--accent-grad);
+    color: #fff;
+}
+
+.btn.primary:hover,
+.btn.primary:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+}
+
+.btn.ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--fg);
+}
+
+.btn.ghost:hover,
+.btn.ghost:focus-visible {
+    background: var(--bg-hover);
+}
+
+.btn.danger {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+}
+
+.btn.danger:hover,
+.btn.danger:focus-visible {
+    background: rgba(239, 68, 68, 0.25);
+}
+
+/* Boutons icônes */
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--fg);
+    transition: 0.18s;
+    font-size: 15px;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+    background: var(--bg-hover);
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+}
+
+/* Inputs et Textareas */
+.modal-body label,
+.onboarding-card label {
+    display: block;
+    font-weight: 600;
+    margin: 14px 0 7px;
+    font-size: 12px;
+    color: var(--fg-dim-dark);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.onboarding-card input,
+.onboarding-card textarea,
+.modal-body input[type="text"],
+.modal-body input[type="password"],
+.modal-body input[type="number"],
+.modal-body select,
+.modal-body textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--fg-dark);
+    font: inherit;
+    transition: 0.2s;
+}
+
+.onboarding-card input:focus,
+.onboarding-card textarea:focus,
+.modal-body input:focus,
+.modal-body select:focus,
+.modal-body textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.modal-body textarea {
+    resize: vertical;
+    min-height: 92px;
+    line-height: 1.55;
+}
+
+/* Grille */
+.modal-body .grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.modal-body .grid2 label {
+    margin-top: 0;
+}
+
+/* Range Input */
+.range-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.range-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+}
+
+.range-val {
+    font-family: 'JetBrains Mono';
+    font-weight: 700;
+    color: var(--accent-2);
+    min-width: 34px;
+    text-align: right;
+}
+
+/* Stat Grid */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.stat-card {
+    background: var(--bg-elev);
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.stat-card .num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'Sora';
+}
+
+.stat-card .lbl {
+    font-size: 10px;
+    color: var(--fg-dim-dark);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+```
+
+### Explications
+
+1. **Variables CSS**:
+   - Ajout de nouvelles variables comme `--accent-grad`, `--fg-muted-light` pour améliorer la cohérence et la lisibilité du code.
+
+2. **Accessibilité**:
+   - Ajout de `:focus-visible` pour les boutons et les éléments interactifs, ce qui permet une meilleure accessibilité en utilisant le clavier.
+
+3. **Responsive Design**:
+   - Ajout de médias queries serait approprié pour rendre certains éléments responsifs aux petits écrans.
+
+4. **Cohérence avec `main.css`**:
+   - La cohérence est maintenue grâce à la utilisation des variables CSS globales définies dans `main.css`.
+
+5. **Performance**:
+   - Les animations ont été optimisées et ne devraient pas poser de problème.
+
+N'oubliez pas d'inclure ces styles dans le fichier `main.css` pour une meilleure cohérence globale du thème de votre application.

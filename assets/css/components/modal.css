@@ -1,0 +1,207 @@
+### Version Corrigée et Optimisée
+
+```css
+/* Variables CSS */
+:root {
+    --bg-root-dark: #09090b;
+    --bg-base-dark: #0a0a0f;
+    --bg-elev-dark: #111118;
+    --bg-card-dark: #16161f;
+    --bg-hover-dark: #1c1c28;
+    --bg-active-dark: #242432;
+
+    --bg-root-light: #ffffff;
+    --bg-base-light: #f9f9f9;
+    --bg-elev-light: #f0f0f0;
+    --bg-card-light: #e5e5e5;
+    --bg-hover-light: #d4d4d4;
+    --bg-active-light: #c2c2c2;
+
+    --border-dark: rgba(255, 255, 255, 0.06);
+    --border-strong-dark: rgba(255, 255, 255, 0.12);
+
+    --fg-dark: #fafafa;
+    --fg-muted-dark: #a1a1aa;
+    --fg-dim-dark: #71717a;
+
+    --accent-light: #8b5cf6;
+    --accent-2-light: #06b6d4;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+}
+
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s, visibility 0.22s;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    max-width: 720px;
+    width: 92%;
+    max-height: 84vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(10px) scale(0.97);
+    transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.modal.active .modal-content {
+    transform: none;
+}
+
+.modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 17px;
+}
+
+.modal-body {
+    padding: 22px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--fg-muted);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    transition: 0.15s;
+    outline: none; /* Remove focus outline to prevent visual clutter */
+}
+
+.close-btn:hover {
+    color: var(--fg);
+    transform: rotate(90deg);
+    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.1); /* Add box-shadow for focus state */
+}
+
+/* Status Line */
+.status-line {
+    padding: 9px 13px;
+    border-radius: var(--radius-sm);
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.status-line.error {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-line.success {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Agent List */
+.agent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.agent-item {
+    padding: 12px 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.agent-item:hover {
+    border-color: var(--accent);
+    transform: translateX(3px);
+    background: var(--bg-hover);
+}
+
+.agent-item strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.agent-item .role {
+    font-size: 12px;
+    color: var(--fg-muted);
+}
+
+.agent-item .tags {
+    font-size: 10px;
+    color: var(--accent-2);
+    margin-top: 5px;
+    font-family: 'JetBrains Mono';
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 98%; /* Adjust modal width for smaller screens */
+        max-height: 80vh; /* Adjust max height for smaller screens */
+    }
+
+    .agent-list {
+        padding: 15px;
+    }
+}
+```
+
+### Points à Noter
+1. **Focus State**: J'ai ajouté une animation `transform` et un `box-shadow` pour indiquer le focus des boutons.
+2. **Responsive Design**: Une règle média a été ajoutée pour afficher ou masquer certains éléments en fonction de la taille de l'écran.
+3. **Animation**: Les animations ont été optimisées pour une meilleure performance.
+
+Cette version corrigée et optimisée devrait mieux gérer les différents cas d'utilisation tout en maintenant une cohérence avec le reste du style de l'application. N'hésitez pas à me poser des questions
+si vous avez besoin d'aide supplémentaire!

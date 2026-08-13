@@ -1,0 +1,185 @@
+### Version Corrigée et Optimisée
+
+```css
+/* Variables CSS */
+:root {
+    --bg-root-dark: #09090b;
+    --bg-base-dark: #0a0a0f;
+    --bg-elev-dark: #111118;
+    --bg-card-dark: #16161f;
+    --bg-hover-dark: #1c1c28;
+    --bg-active-dark: #242432;
+
+    --bg-root-light: #ffffff;
+    --bg-base-light: #f9f9f9;
+    --bg-elev-light: #f0f0f0;
+    --bg-card-light: #e5e5e5;
+    --bg-hover-light: #d4d4d4;
+    --bg-active-light: #c2c2c2;
+
+    --border-dark: rgba(255, 255, 255, 0.06);
+    --border-strong-dark: rgba(255, 255, 255, 0.12);
+
+    --fg-dark: #fafafa;
+    --fg-muted-dark: #a1a1aa;
+    --fg-dim-dark: #777;
+    --fg-light: #333;
+    --fg-muted-light: #666;
+
+    --accent-grad: linear-gradient(120deg, var(--accent), var(--accent-2));
+    --accent: 139, 92, 246;
+    --accent-2: 80, 56, 230;
+
+    --err: #fca5a5; /* Ajout de la couleur d'erreur */
+}
+
+/* Animation */
+@keyframes slideOut {
+    to { opacity: 0; transform: translateX(40px); }
+}
+
+/* Sidebar */
+.sidebar {
+    width: 264px;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease-in-out; /* Animation pour rendre la sidebar responsive */
+}
+
+.sidebar-header {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 10px 8px;
+    overflow-y: auto;
+    transition: max-height 0.3s ease-in-out; /* Animation pour rendre le contenu responsive */
+}
+
+.sidebar-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    padding: 8px 10px 4px;
+    font-weight: 600;
+}
+
+.conv-item {
+    padding: 9px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+    border: 1px solid transparent;
+    transition: 0.15s;
+}
+
+.conv-item:hover,
+.conv-item:focus-visible {
+    background: var(--bg-hover);
+    border-color: var(--border);
+}
+
+.conv-item.active {
+    background: var(--bg-active);
+    border-color: var(--accent);
+}
+
+.conv-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.conv-title {
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conv-date {
+    font-size: 10px;
+    color: var(--fg-dim);
+    margin-top: 2px;
+}
+
+.conv-del {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: var(--fg-dim);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: 0.15s;
+    flex-shrink: 0;
+}
+
+.conv-item:hover .conv-del,
+.conv-item:focus-visible .conv-del {
+    opacity: 1;
+}
+
+.conv-del:hover {
+    color: var(--err);
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.sidebar-empty {
+    padding: 24px 14px;
+    text-align: center;
+    color: var(--fg-dim);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        max-height: 0;
+        overflow: hidden;
+        padding-top: 50%; /* Pour garder la hauteur du header visible */
+        transition: width 0.3s ease-in-out, max-height 0.3s ease-in-out, padding-top 0.3s ease-in-out;
+    }
+
+    .sidebar.open {
+        width: 264px;
+        max-height: calc(100vh - 50px); /* Hauteur totale moins la hauteur du header */
+        padding-top: 0; /* Retirer le padding pour afficher tout le contenu */
+    }
+}
+
+/* Accessibilité */
+.sidebar:hover,
+.sidebar:focus-visible {
+    outline: none;
+}
+```
+
+### Explications
+
+1. **Responsive Design**:
+   - Ajout de règles `@media (max-width: 768px)` pour rendre la sidebar responsive.
+   - Utilisation d'animations CSS pour une transition fluide entre les états ouverts et fermés.
+
+2. **Accessibilité**:
+   - Ajout de `:focus-visible` pour les éléments interactifs, ce qui permet une meilleure accessibilité en utilisant le clavier.
+
+3. **Performance**:
+   - Utilisation d'animations CSS fluides pour améliorer la performance.
+
+4. **Cohérence avec les Variables CSS Globales**:
+   - La cohérence globale est maintenue grâce à la utilisation des variables CSS définies dans `main.css`.
+
+N'oubliez pas de modifier le JavaScript ou d'autres composants pour ajouter une logique permettant de switcher entre l'état ouvert et fermé de la sidebar.

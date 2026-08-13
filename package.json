@@ -1,0 +1,25 @@
+json
+{
+  "name": "by-papouchai",
+  "version": "9.7.0",
+  "description": "Votre Intelligence Artificielle Personnelle",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "vite",
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint assets/js/**/*.js",
+    "format": "prettier --write assets/js/**/*.js assets/css/**/*.css"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^3.11.174",
+    "mammoth": "^1.6.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.5"
+  }
+}

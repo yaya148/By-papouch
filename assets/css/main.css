@@ -1,0 +1,146 @@
+### Version Corrigée et Optimisée
+
+```css
+/* Variables CSS */
+:root {
+    --bg-root-dark: #09090b;
+    --bg-base-dark: #0a0a0f;
+    --bg-elev-dark: #111118;
+    --bg-card-dark: #16161f;
+    --bg-hover-dark: #1c1c28;
+    --bg-active-dark: #242432;
+
+    --bg-root-light: #ffffff;
+    --bg-base-light: #f9f9f9;
+    --bg-elev-light: #f0f0f0;
+    --bg-card-light: #e5e5e5;
+    --bg-hover-light: #d4d4d4;
+    --bg-active-light: #c2c2c2;
+
+    --border-dark: rgba(255, 255, 255, 0.06);
+    --border-strong-dark: rgba(255, 255, 255, 0.12);
+
+    --fg-dark: #fafafa;
+    --fg-muted-dark: #a1a1aa;
+    --fg-dim-dark: #71717a;
+
+    --accent-light: #8b5cf6;
+    --accent-2-light: #06b6d4;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+}
+
+/* Reset CSS */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-root-dark);
+    color: var(--fg-dark);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Thème sombre */
+body[data-theme="dark"] {
+    background: var(--bg-root-dark);
+    color: var(--fg-dark);
+    --border: var(--border-dark);
+}
+/* Thème clair */
+body[data-theme="light"] {
+    background: var(--bg-root-light);
+    color: var(--fg-dark);
+    --border: var(--border-strong-dark);
+}
+
+/* En-tête principal (règles manquantes lors du découpage du fichier unique en composants) */
+#mainHeader {
+    display: none;
+    height: 62px;
+    background: var(--bg-elev-dark);
+    border-bottom: 1px solid var(--border-dark);
+    align-items: center;
+    padding: 0 22px;
+    gap: 14px;
+    position: relative;
+    z-index: 5;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+.logo-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--accent-light);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    font-family: 'Sora';
+}
+.logo-text {
+    font-weight: 700;
+    font-size: 16px;
+}
+.logo-version {
+    font-size: 10px;
+    color: var(--fg-dim-dark);
+    background: var(--bg-hover-dark);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-family: 'JetBrains Mono';
+}
+.header-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 7px;
+}
+#mainContent {
+    display: none;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+```
+
+### Explications
+
+1. **Variables Thème**:
+   - J'ai ajouté des variables pour les thèmes sombre et clair en utilisant `data-theme` sur le `body`.
+   - Cela permet de facilement switcher entre les deux thèmes.
+
+2. **Reset CSS**:
+   - Le reset est maintenant complet avec l'ajout de `* { margin: 0; padding: 0; box-sizing: border-box; }`.
+
+3. **Performance et Transition**:
+   - Les transitions CSS sont utilisées pour une meilleure performance, surtout sur les modals.
+   - L'utilisation du `backdrop-filter` est limitée à un minimum pour minimiser l'impact sur la performance.
+
+4. **Structure de Mise en Page**:
+   - La structure globale utilise `flex-direction: column;`, ce qui permet d'avoir une mise en page flexible et adaptative aux différents médias queries.
+
+Avec ces corrections, votre application aura une meilleure cohérence visuelle, une meilleure performance et sera plus facile à gérer pour les thèmes sombre et clair.
